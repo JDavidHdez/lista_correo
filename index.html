@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesador de Correos CSV</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📧 Procesador de Correos CSV</h1>
+            <p>Sube tu archivo CSV y obtén los correos organizados en bloques de 50</p>
+        </div>
+        
+        <div class="content">
+            <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">Haz clic aquí o arrastra tu archivo CSV</div>
+                <div class="upload-subtext">Archivos soportados: .csv</div>
+            </div>
+            
+            <input type="file" id="fileInput" accept=".csv" />
+            
+            <div class="error" id="errorDiv">
+                <h3>⚠️ Error</h3>
+                <p id="errorMessage"></p>
+            </div>
+            
+            <div class="loading" id="loadingDiv">
+                <div class="spinner"></div>
+                <p>Procesando archivo...</p>
+            </div>
+            
+            <div class="stats" id="statsDiv">
+                <h3>📊 Estadísticas del Archivo</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalEmails">0</div>
+                        <div class="stat-label">Total de Correos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalBlocks">0</div>
+                        <div class="stat-label">Bloques Generados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="validEmails">0</div>
+                        <div class="stat-label">Correos Válidos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="duplicates">0</div>
+                        <div class="stat-label">Duplicados Eliminados</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results" id="resultsDiv"></div>
+        </div>
+    </div>
+    <script src="src/app.js"></script>
+</body>
+</html>
